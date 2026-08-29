@@ -5,9 +5,11 @@ const session = require('express-session');
 const pool = require('./src/db');
 const userRoutes = require('./src/routes/users');
 const courtRoutes = require('./src/routes/courts');
+const bookingRoutes = require('./src/routes/bookings');
+const facilityRoutes = require('./src/routes/facilities');
 
 const app = express();
-const PORT = 30063;
+const PORT = process.env.PORT;
 
 app.use(express.json());
 app.use(session({
@@ -19,6 +21,8 @@ app.use(session({
 
 app.use('/api/users', userRoutes);
 app.use('/api/courts', courtRoutes);
+app.use('/api/bookings', bookingRoutes);
+app.use('/api/facilities', facilityRoutes);
 
 app.get('/api/health', async (req, res) => {
     const [rows] = await pool.query('SELECT NOW() AS now');
