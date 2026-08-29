@@ -8,10 +8,10 @@ router.post('/register', async (req, res) => {
     const { firstName, lastName, email, phone, password, role } = req.body;
 
     if(!firstName || !lastName || !email || !password) {
-        return res.status(400).json({error: 'Missing required field/s'});
+        return res.status(400).json({message: 'Missing required field/s'});
     }
     if(password.length < 8) {
-        return res.status(400).json({error: 'Password must be at least 8 characters long'});
+        return res.status(400).json({message: 'Password must be at least 8 characters long'});
     }
     try {
         await pool.execute(
@@ -31,13 +31,13 @@ router.post('/login', async (req, res) => {
     const { email, password } = req.body;
 
     if (!email || !password) {
-        return res.status(400).json({error: 'Missing email or password'});
+        return res.status(400).json({message: 'Missing email or password'});
     }
     const [rows] = await pool.execute('SELECT id, first_name, last_name, email, role, password_hash FROM user WHERE email = ?',
         [email.trim().toLowerCase()]
     );
     if (rows.length === 0 || !verifyPassword(password, rows[0].password_hash)) {
-        return res.status(401).json({error: 'Invalid email or password'});
+        return res.status(401).json({message: 'Invalid email or password'});
     }
     req.session.user = {
         id: rows[0].id,
