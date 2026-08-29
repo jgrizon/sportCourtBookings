@@ -1,0 +1,60 @@
+const express = require('express');
+const pool = require('../db');
+const { hashPassword, verifyPassword } = require('../auth');
+
+const router = express.Router();
+
+router.post('/register', async (req, res) => {
+    const { firstName, lastName, email, phone, password, role } = req.body;
+
+    if(!firstName || !lastName || !email || !password) {
+        return res.status(400).json({error: 'Missing required field/s'});
+    }
+    if(password.length < 8) {
+        return res.status(400).json({error: 'Password must be at least 8 characters long'});
+    }
+    try {
+        await pool.execute(
+            'INSERT INTO user (first_name, last_name, email, phone, password_hash, role) VALUES (?, ?, ?, ?, ?, ?)',
+            [firstName.trim(), lastName.trim(), email.trim().toLowerCase(), phone || null, hashPassword(password), role === 'owner' ? 'owner' : 'user']
+        );
+    } catch (error) {
+        if (error.code === 'ER_DUP_ENTRY') {
+            return res.status(409).json({message: 'Email already exists'});
+        }
+        throw error;
+    }
+    res.status(201).json({message: 'User registered successfully'});
+});
+
+router.post('/login', async (req, res) => {
+    const { email, password } = req.body;
+
+    if (!email || !password) {
+        return res.status(400).json({error: 'Missing email or password'});
+    }
+    const [rows] = await pool.execute('SELECT id, first_name, last_name, email, role, password_hash FROM user WHERE email = ?',
+        [email.trim().toLowerCase()]
+    );
+    if (rows.length === 0 || !verifyPassword(password, rows[0].password_hash)) {
+        return res.status(401).json({error: 'Invalid email or password'});
+    }
+    req.session.user = {
+        id: rows[0].id,
+        firstName: rows[0].first_name,
+        lastName: rows[0].last_name,
+        email: rows[0].email,
+        role: rows[0].role,
+    };
+    res.json({user: req.session.user});
+    });
+
+router.get('/me', (req, res) => {
+    res.json({user: req.session.user || null});
+});
+
+router.post('/logout', (req,res) => {
+    req.session.destroy(() => res.json({message: 'Logged out successfully'}));
+})
+
+module.exports = router;

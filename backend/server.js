@@ -1,13 +1,22 @@
 require('dotenv').config();
 
 const express = require('express');
+const session = require('express-session');
 const pool = require('./src/db');
+const userRoutes = require('./src/routes/users');
 
 const app = express();
 const PORT = 30063;
 
 app.use(express.json());
+app.use(session({
+    secret: process.env.SESSION_SECRET,
+    resave: false, //dont save if not modified
+    saveUninitialized: false, //dont save if no login
+    cookie: { httpOnly: true, maxAge: 1000 * 60 * 60 * 24 } // 1day
+}))
 
+app.use('/api/users', userRoutes);
 
 
 app.get('/api/health', async (req, res) => {
