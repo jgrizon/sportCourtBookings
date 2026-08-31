@@ -75,7 +75,7 @@ const removeCourt = async (req,res,next) => {
         res.json({success: true, message: "Court removed successfully"});
     } catch (error) {
         if (error.code === 'ER_ROW_IS_REFERENCED_2') {
-            res.status(400).json({success: false, message: "Cannot delete court with existing bookings"});
+            res.status(409).json({success: false, message: "Cannot delete court with existing bookings"});
             return;
         }
         next(error);
