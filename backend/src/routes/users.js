@@ -49,9 +49,15 @@ router.post('/login', async (req, res) => {
     res.json({user: req.session.user});
     });
 
-router.get('/me', (req, res) => {
-    res.json({user: req.session.user || null});
-});
+const getCurrentUser = (req, res) => {
+  if (!req.session.user) {
+    res.json({ loggedIn: false, user: null });
+    return;
+  }
+  res.json({ loggedIn: true, user: req.session.user });
+}
+
+router.get('/me', getCurrentUser);
 
 router.post('/logout', (req,res) => {
     req.session.destroy(() => res.json({message: 'Logged out successfully'}));

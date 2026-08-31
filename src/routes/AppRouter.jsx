@@ -1,4 +1,5 @@
 import { BrowserRouter, Routes, Route } from 'react-router';
+import Menu from '../components/Menu';
 import Courts from '../pages/Courts';
 import Login from '../pages/Login';
 import Register from '../pages/Register';
@@ -6,6 +7,7 @@ import Register from '../pages/Register';
 export default function AppRouter() {
   return (
     <BrowserRouter>
+      <Menu />
       <Routes>
         <Route path="/" element={<Courts />} />
         <Route path="/courts" element={<Courts />} />
