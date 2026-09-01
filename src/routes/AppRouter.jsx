@@ -5,6 +5,7 @@ import Login from '../pages/Login';
 import Register from '../pages/Register';
 import CourtDetails from '../pages/CourtDetails';
 import MyBookings from '../pages/MyBookings';
+import OwnerFacilities from '../pages/OwnerFacilities'
 
 export default function AppRouter() {
   return (
@@ -17,6 +18,7 @@ export default function AppRouter() {
         <Route path="/register" element={<Register />} />
         <Route path="/courts/:id" element={<CourtDetails />} />
         <Route path="/bookings" element={<MyBookings />} />
+        <Route path="/owner" element={<OwnerFacilities />} />
       </Routes>
     </BrowserRouter>
   );

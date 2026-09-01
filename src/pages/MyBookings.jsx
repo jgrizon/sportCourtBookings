@@ -84,7 +84,7 @@ export default function MyBookings() {
             {bookings.map((booking) => (
               <tr key={booking.id}>
                 <td>{booking.courtName}</td>
-                <td>{booking.facilityName} {booking.city}</td>
+                <td>{booking.facilityName}, {booking.city}</td>
                 <td>{booking.startTime}</td>
                 <td>{booking.endTime}</td>
                 <td>{booking.totalPrice} EUR</td>
