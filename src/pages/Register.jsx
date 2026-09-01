@@ -63,14 +63,14 @@ export default function Register() {
           <input type="password" className="form-control" value={password} onChange={(event) => setPassword(event.target.value)} />
         </div>
         <div className="mb-3">
-          <button type="submit" className="btn btn-primary">Register</button>
-        </div>
-        <div className="mb-3">
           <label className="form-label">Account type</label>
           <select className="form-select" value={role} onChange={(event) => setRole(event.target.value)}>
             <option value="user">I am a user</option>
             <option value="owner">I am a court owner</option>
           </select>
+        </div>
+        <div className="mb-3">
+          <button type="submit" className="btn btn-primary">Register</button>
         </div>
       </form>
       {message && <div className="alert alert-danger mt-3">{message}</div>}
