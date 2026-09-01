@@ -33,6 +33,10 @@ app.get('/api/health', async (req, res) => {
     res.json({status: 'ok', dbTime: rows[0].now});
 });
 
+app.use((err, req, res, next) => {
+    console.error(err);
+    res.status(500).json({success: false, message: 'Internal server error'});
+})
 app.listen(PORT, () => {
     console.log(`server is running on ${PORT}`)
 });
