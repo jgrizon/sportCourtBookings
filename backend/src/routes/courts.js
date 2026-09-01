@@ -84,7 +84,7 @@ const removeCourt = async (req,res,next) => {
 
 const getCourts = async (req,res,next) => {
     try {
-        const { search, sport, city, maxPrice, indoor } = req.query;
+        const { search, sport, city, maxPrice, indoor, facilityId } = req.query;
         let sql = `${courtSelect} WHERE 1=1`;
         const values = [];
 
@@ -100,11 +100,15 @@ const getCourts = async (req,res,next) => {
             sql += ' AND f.city = ?';
             values.push(city);
         }
+        if (facilityId) {
+            sql += ' AND c.facility_id = ?';
+            values.push(facilityId);
+        }
         if (maxPrice) {
             sql += ' AND c.price_per_hour <= ?';
             values.push(maxPrice);
         }
-        if (indoor !== undefined) {
+        if (indoor) {
             sql += ' AND c.is_indoor = ?';
             values.push(indoor === 'true' ? 1 : 0);
         }
