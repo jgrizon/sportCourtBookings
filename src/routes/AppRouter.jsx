@@ -3,6 +3,7 @@ import Menu from '../components/Menu';
 import Courts from '../pages/Courts';
 import Login from '../pages/Login';
 import Register from '../pages/Register';
+import CourtDetails from '../pages/CourtDetails';
 
 export default function AppRouter() {
   return (
@@ -13,6 +14,7 @@ export default function AppRouter() {
         <Route path="/courts" element={<Courts />} />
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
+        <Route path="/courts/:id" element={<CourtDetails />} />
       </Routes>
     </BrowserRouter>
   );
