@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router';
 import { API_URL } from '../config/api';
+import BookingForm from '../components/BookingForm';
 
 export default function CourtDetails() {
   const { id } = useParams();
@@ -62,6 +63,7 @@ export default function CourtDetails() {
           </p>
         </div>
       </div>
+      <BookingForm court={court}/>
     </main>
   );
 }

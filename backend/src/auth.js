@@ -13,17 +13,17 @@ function verifyPassword(password, hashedPassword){
 
 function requireLogin(req,res,next){
     if(!req.session.user){
-        return res.status(401).json({error: 'Unauthorized'});
+        return res.status(401).json({success: false, message: 'must be logged in'});
     }
     next();
 }
 
 function requireOwner(req,res,next){
     if (!req.session.user){
-        return res.status(401).json({error: 'Unauthorized'});
+        return res.status(401).json({success: false, message: 'must be logged in'});
     }
     if (req.session.user.role !== 'owner'){
-        return res.status(403).json({error: 'Forbidden'});
+        return res.status(403).json({success: false, message: 'owners only can do this'});
     }
     next();
 }
