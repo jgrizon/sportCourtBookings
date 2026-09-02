@@ -28,14 +28,13 @@ app.use('/api/users', userRoutes);
 app.use('/api/courts', courtRoutes);
 app.use('/api/bookings', bookingRoutes);
 app.use('/api/facilities', facilityRoutes);
-app.use(express.static(path.join(__dirname, '..', 'dist')));
-app.get('/*splat', (req, res) => {
-    res.sendFile(path.join(__dirname, '..', 'dist', 'index.html'));
-});
-
 app.get('/api/health', async (req, res) => {
     const [rows] = await pool.query('SELECT NOW() AS now');
     res.json({status: 'ok', dbTime: rows[0].now});
+});
+app.use(express.static(path.join(__dirname, '..', 'dist')));
+app.get('/*splat', (req, res) => {
+    res.sendFile(path.join(__dirname, '..', 'dist', 'index.html'));
 });
 
 app.use((err, req, res, next) => {
