@@ -7,6 +7,7 @@ const userRoutes = require('./src/routes/users');
 const courtRoutes = require('./src/routes/courts');
 const bookingRoutes = require('./src/routes/bookings');
 const facilityRoutes = require('./src/routes/facilities');
+const path = require('path');
 
 const app = express();
 const PORT = process.env.PORT;
@@ -27,6 +28,10 @@ app.use('/api/users', userRoutes);
 app.use('/api/courts', courtRoutes);
 app.use('/api/bookings', bookingRoutes);
 app.use('/api/facilities', facilityRoutes);
+app.use(express.static(path.join(__dirname, '..', 'dist')));
+app.get('/*splat', (req, res) => {
+    res.sendFile(path.join(__dirname, '..', 'dist', 'index.html'));
+});
 
 app.get('/api/health', async (req, res) => {
     const [rows] = await pool.query('SELECT NOW() AS now');
