@@ -50,7 +50,7 @@ export default function OwnerFacilities() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setAddress("");
+    setMessage("");
     const url = editingId ? `${API_URL}/facilities/${editingId}` : `${API_URL}/facilities`;
     const method = editingId ? "PUT" : "POST";
 
@@ -70,7 +70,7 @@ export default function OwnerFacilities() {
         loadFacilities();
       }
     } catch (err) {
-      console.log("error saving facility: ", error);
+      console.log("error saving facility: ", err);
       setMessage("Error saving facility");
     }
   };
